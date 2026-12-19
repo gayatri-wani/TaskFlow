@@ -52,11 +52,8 @@ const taskSchema = new mongoose.Schema(
     }
 );
 
-// Indexes for frequently used filters
 taskSchema.index({ owner: 1 });
 taskSchema.index({ project: 1 });
 taskSchema.index({ owner: 1, status: 1 });
 
-const Task = mongoose.model("Task", taskSchema);
-
-module.exports = Task;
+module.exports = mongoose.model("Task", taskSchema);
